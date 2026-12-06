@@ -2,24 +2,55 @@ package CreditCalculator;
 
 public class CreditCalculator {
 
-    public int calculateMonths(int principal, int payment) {
+    public int calculateAnnuityPayment(double principal, int periods, double interest) {
+        double i = interest / (12 * 100);
 
-        return (int) Math.ceil((double) principal / payment);
+        double payment = principal * (i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1);
+
+        return (int) Math.ceil(payment);
     }
 
-    public void calculatePayment(int principal, int months) {
+    public int calculatePrincipal(double payment, int periods, double interest) {
 
-        int payment = (int) Math.ceil((double) principal / months);
+        double i = interest / (12 * 100);
 
-        int lastPayment = principal - (months - 1) * payment;
+        double principal = payment / ((i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1));
 
-        if (payment == lastPayment) {
+        return (int) Math.floor(principal);
+    }
 
-            System.out.println("Your monthly payment = " + payment);
+    public int calculatePeriods(double principal, double payment, double interest) {
+
+        double i = interest / (12 * 100);
+
+        double result = Math.log(payment / (payment - i * principal)) / Math.log(1 + i);
+
+        return (int) Math.ceil(result);
+    }
+
+    public void printTime(int months) {
+
+        int years = months / 12;
+        int remainingMonths = months % 12;
+
+        String text = "It will take ";
+
+        if (years > 0) {
+
+            text += years + (years == 1 ? " year" : " years");
+
+            if (remainingMonths > 0) {
+
+                text += " and " + remainingMonths + (remainingMonths == 1 ? " month" : " months");
+            }
 
         } else {
 
-            System.out.println("Your monthly payment = " + payment + " and the last payment = " + lastPayment + ".");
+            text += remainingMonths + (remainingMonths == 1 ? " month" : " months");
         }
+
+        text += " to repay this loan!";
+
+        System.out.println(text);
     }
 }
