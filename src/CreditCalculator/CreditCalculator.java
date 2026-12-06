@@ -2,12 +2,24 @@ package CreditCalculator;
 
 public class CreditCalculator {
 
-    public void showExample() {
+    public int calculateMonths(int principal, int payment) {
 
-        System.out.println("Loan principal: 1000");
-        System.out.println("Month 1: repaid 250");
-        System.out.println("Month 2: repaid 250");
-        System.out.println("Month 3: repaid 500");
-        System.out.println("The loan has been repaid!");
+        return (int) Math.ceil((double) principal / payment);
+    }
+
+    public void calculatePayment(int principal, int months) {
+
+        int payment = (int) Math.ceil((double) principal / months);
+
+        int lastPayment = principal - (months - 1) * payment;
+
+        if (payment == lastPayment) {
+
+            System.out.println("Your monthly payment = " + payment);
+
+        } else {
+
+            System.out.println("Your monthly payment = " + payment + " and the last payment = " + lastPayment + ".");
+        }
     }
 }
